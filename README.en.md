@@ -29,8 +29,8 @@ bypassing the broken stream scheduler entirely.
 
 1. Install **loopMIDI** and create one port (keep the default name `loopMIDI Port`)
 2. Launch **APC40mk2 Bridge** (it lives in the system tray)
-3. Right-click the tray icon → **Input Port** → select `loopMIDI Port`
-4. Right-click the tray icon → **Output Port** → select `APC40 mkII`
+3. Click the tray icon to open the main window
+4. Select `loopMIDI Port` as **Input** and `APC40 mkII` as **Output**
 5. Click **Start Bridge** → sends Alt Ableton mode SysEx and starts forwarding
 6. In **Resolume** MIDI settings:
    - Output: change to `loopMIDI Port`
@@ -38,11 +38,12 @@ bypassing the broken stream scheduler entirely.
 
 ## Features
 
-- **System tray resident**: runs without a window; all control via context menu
-- **MIDI port selection**: pick input/output ports from the menu
+- **System tray resident**: starts in the tray; click the icon to open the main window, close or minimize it to go back to the tray
+- **Main window**: every control below lives here (quit with the **Quit** button)
+- **MIDI port selection**: pick input/output ports from drop-downs
 - **SysEx mode switching**: Mode 0 (Generic) / Mode 1 (Ableton) / Mode 2 (Alt Ableton)
 - **Auto-reconnect**: detects APC disconnection and reconnects automatically
-- **Debug monitor**: real-time display of forwarded MIDI messages
+- **Debug monitor**: real-time display of forwarded MIDI messages (turn on "Show MIDI messages" in the main window)
 - **midiStreamOut test**: verifies Windows MIDI Services stream scheduler behavior
 
 ## Building

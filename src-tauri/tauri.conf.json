@@ -10,7 +10,17 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [],
+    "windows": [
+      {
+        "label": "main",
+        "title": "APC40mk2 Bridge",
+        "width": 560,
+        "height": 640,
+        "minWidth": 420,
+        "minHeight": 420,
+        "visible": false
+      }
+    ],
     "security": {
       "csp": null
     }

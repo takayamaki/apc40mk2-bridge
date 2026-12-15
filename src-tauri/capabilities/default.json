@@ -1,6 +1,6 @@
 {
   "identifier": "default",
-  "description": "Default capabilities for debug window",
+  "description": "Default capabilities for the main window",
   "windows": ["*"],
   "permissions": [
     "core:default",

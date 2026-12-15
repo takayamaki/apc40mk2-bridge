@@ -18,26 +18,34 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            commands::list_midi_ports,
+            commands::get_bridge_info,
+            commands::set_input_port,
+            commands::set_output_port,
             commands::start_bridge,
             commands::stop_bridge,
-            commands::send_sysex,
-            commands::get_status,
+            commands::send_mode,
             commands::run_stream_test,
+            commands::quit_app,
         ])
         .build(tauri::generate_context!())
         .expect("error while building application")
         .run(|app, event| {
-            if let RunEvent::WindowEvent {
-                label,
-                event: WindowEvent::CloseRequested { api, .. },
-                ..
-            } = &event
-            {
-                api.prevent_close();
-                if let Some(window) = app.get_webview_window(label) {
+            let RunEvent::WindowEvent { label, event, .. } = &event else {
+                return;
+            };
+            let Some(window) = app.get_webview_window(label) else {
+                return;
+            };
+            match event {
+                // Closing or minimizing puts the app back into the tray.
+                WindowEvent::CloseRequested { api, .. } => {
+                    api.prevent_close();
                     let _ = window.hide();
                 }
+                WindowEvent::Resized(_) if window.is_minimized().unwrap_or(false) => {
+                    let _ = window.hide();
+                }
+                _ => {}
             }
         });
 }
