@@ -28,8 +28,8 @@ Resolume の MIDI 出力先を loopMIDI の仮想ポートに変更し、本ア�
 
 1. **loopMIDI** をインストールし、ポートを1つ作成（デフォルト名 `loopMIDI Port` のまま）
 2. **APC40mk2 Bridge** を起動（システムトレイに常駐）
-3. トレイアイコンを右クリック → **Input Port** で `loopMIDI Port` を選択
-4. トレイアイコンを右クリック → **Output Port** で `APC40 mkII` を選択
+3. トレイアイコンを左クリックしてメインウィンドウを開く
+4. **Input** で `loopMIDI Port`、**Output** で `APC40 mkII` を選択
 5. **Start Bridge** を押す → Alt Ableton モードの SysEx が自動送信され、転送開始
 6. **Resolume** の MIDI 設定:
    - 出力: `loopMIDI Port` に変更
@@ -37,11 +37,12 @@ Resolume の MIDI 出力先を loopMIDI の仮想ポートに変更し、本ア�
 
 ## 機能
 
-- **システムトレイ常駐**: ウィンドウなしで動作。コンテキストメニューから操作
-- **MIDI ポート選択**: 入力・出力ポートをメニューから選択
+- **システムトレイ常駐**: 起動時はトレイのみ。アイコンを左クリックするとメインウィンドウが開き（右クリックは Quit のみ）、閉じる・最小化でトレイに戻る
+- **メインウィンドウ**: 下記の操作をすべてここで行う（終了はウィンドウの **Quit** ボタンかトレイの右クリック）
+- **MIDI ポート選択**: 入力・出力ポートをプルダウンで選択
 - **SysEx モード切替**: Mode 0 (Generic) / Mode 1 (Ableton) / Mode 2 (Alt Ableton)
 - **自動再接続**: APC が切断されても、再接続時に自動復帰
-- **デバッグモニタ**: 転送中の MIDI メッセージをリアルタイム表示
+- **デバッグモニタ**: 転送中の MIDI メッセージをリアルタイム表示（メインウィンドウの「Show MIDI messages」で表示）
 - **midiStreamOut テスト**: Windows MIDI Services のストリームスケジューラ動作検証用
 
 ## ビルド

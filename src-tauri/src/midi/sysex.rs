@@ -9,14 +9,6 @@ pub enum ApcMode {
 }
 
 impl ApcMode {
-    pub fn label(&self) -> &'static str {
-        match self {
-            ApcMode::Generic => "Mode 0: Generic",
-            ApcMode::Ableton => "Mode 1: Ableton",
-            ApcMode::AlternateAbleton => "Mode 2: Alt Ableton",
-        }
-    }
-
     fn mode_byte(&self) -> u8 {
         match self {
             ApcMode::Generic => 0x40,
